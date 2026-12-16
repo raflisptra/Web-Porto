@@ -230,6 +230,68 @@
       "url": "https://travel-green-jet.vercel.app/",
       "note": "Original project screenshots supplied for this portfolio, including the team page documenting my role."
     },
+    siLele:{
+      "category": "IOT / NETWORK PERFORMANCE · TEAM PROJECT · 2026",
+      "title": "SiLeleIoT — Analisis Performa Protokol Komunikasi pada Sistem Monitoring Kolam Lele Berbasis IoT",
+      "description": "Our team built SiLeleIoT to track pH, temperature and water level in a catfish pond. Three ESP32 nodes sent readings to a server over MQTT, HTTP and WebSocket. We compared the protocols under normal conditions and controlled changes in latency, packet loss and bandwidth. We kept the hardware, payload format and size, transmission interval, message count and test duration consistent. Our QoS analysis focused on delay, jitter and packet loss using TIPHON as a reference. We measured throughput as a supporting metric and examined response time, goodput and protocol overhead separately.",
+      "tags": [
+        "ESP32",
+        "MQTT",
+        "HTTP",
+        "WebSocket",
+        "PostgreSQL",
+        "Wireshark",
+        "QoS"
+      ],
+      "gallery": [
+        {
+          "src": "assets/projects/silele-iot/monitoring.webp",
+          "thumb": "assets/projects/silele-iot/monitoring-thumb.webp",
+          "caption": "A phone displays live water readings beside the ESP32 boards and sensor wiring."
+        },
+        {
+          "src": "assets/projects/silele-iot/dashboard.jpg",
+          "thumb": "assets/projects/silele-iot/dashboard-thumb.webp",
+          "caption": "The SiLeleIoT dashboard compares uplink overhead, TCP round-trip times and frame intervals across protocols."
+        },
+        {
+          "src": "assets/projects/silele-iot/login.webp",
+          "thumb": "assets/projects/silele-iot/login-thumb.webp",
+          "caption": "Sign-in page for the SiLeleIoT monitoring dashboard."
+        },
+        {
+          "src": "assets/projects/silele-iot/tank.jpg",
+          "thumb": "assets/projects/silele-iot/tank-thumb.webp",
+          "caption": "Test tank with submerged sensors and a workstation recording network traffic."
+        },
+        {
+          "src": "assets/projects/silele-iot/hardware.jpg",
+          "thumb": "assets/projects/silele-iot/hardware-thumb.webp",
+          "caption": "Three ESP32 sensor nodes connect through a MikroTik router to the Linux gateway and Ubuntu server."
+        },
+        {
+          "src": "assets/projects/silele-iot/network.webp",
+          "thumb": "assets/projects/silele-iot/network-thumb.webp",
+          "caption": "Network topology for the sensor nodes, Raspberry Pi gateway, server and dashboard users."
+        },
+        {
+          "src": "assets/projects/silele-iot/captures.webp",
+          "thumb": "assets/projects/silele-iot/captures-thumb.webp",
+          "caption": "Traffic captures grouped by bandwidth, latency and packet loss, with and without AES."
+        },
+        {
+          "src": "assets/projects/silele-iot/database.webp",
+          "thumb": "assets/projects/silele-iot/database-thumb.webp",
+          "caption": "PostgreSQL on the server lists the smartpond database."
+        },
+        {
+          "src": "assets/projects/silele-iot/team.jpeg",
+          "thumb": "assets/projects/silele-iot/team-thumb.webp",
+          "caption": "Our team with the monitoring prototype and dashboard at the project demonstration."
+        }
+      ],
+      "note": "The dashboard shows TCP round-trip time and frame intervals. These measurements are distinct from one-way delay and jitter."
+    },
     bankSampah:{
       "category": "WEB / ENVIRONMENT · 2020",
       "title": "Bank Sampah — Digital Waste Industry",
@@ -491,7 +553,7 @@
   const navigation=$('#work-navigation');
   const prev=$('#work-prev'), next=$('#work-next'), toggle=$('#work-toggle');
   const range=$('#work-range'), meter=$('.work-meter i');
-  const AUTOPLAY_DELAY=3; // milliseconds between settled slides
+  const AUTOPLAY_DELAY=4500; // milliseconds between settled slides
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=motionPreference.matches, visible=false, hovering=false, touching=false;
   let timer=null, pendingIndex=null;
@@ -565,7 +627,7 @@
     const prev=$('#work-prev'), next=$('#work-next'), toggle=$('#work-toggle'), details=$('#work-details');
     const range=$('#work-range'), meter=$('.work-meter i');
     const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
-    const AUTOPLAY_DELAY=3000;
+    const AUTOPLAY_DELAY=4500;
     let picker=null, active=0, lastWidth=0, height=0;
     let paused=motionPref.matches, visible=false, hovered=false, pointer=null, timer=null;
     let resizeFrame=0;
@@ -643,7 +705,7 @@
       viewport.classList.add('loopem-ready','stack-ready');
       picker=createPicker(viewport,{
         items,renderItem,...preset,
-        loop:'wrap',stiffness:8,
+        loop:'wrap',stiffness:12,
         select:'auto',initialIndex:active
       });
       const updateSlots=({offset})=>{
